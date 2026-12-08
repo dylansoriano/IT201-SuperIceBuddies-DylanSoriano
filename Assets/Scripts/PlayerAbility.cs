@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 using StarterAssets;
 
 [RequireComponent(typeof(CharacterController))]
@@ -9,6 +10,8 @@ public class PlayerAbility : MonoBehaviour
     public float DashDrag = 6f;
     public float DashCooldown = 0.25f;
     public float BrakeDeceleration = 40f;
+    public int sonBond = 0; //bond with your son 
+                            // increases if you're a good father
 
     private CharacterController controller;
     private StarterAssetsInputs input;
@@ -16,6 +19,7 @@ public class PlayerAbility : MonoBehaviour
     private float nextToggleTime;
     private bool dashing;
     private Animator animator;
+    [SerializeField] TextMeshProUGUI sonBondText; // UI text to display the bond with your son
 
     //change height in dash mode
     public float DashJumpHeight = 2.5f;
@@ -56,6 +60,9 @@ public class PlayerAbility : MonoBehaviour
 
     private void Update()
     {
+
+        sonBondText.text = "SonBond: " + sonBond; //increase son bonding 
+
         bool braking = Keyboard.current != null && Keyboard.current.leftCtrlKey.isPressed;
         bool hasInput = input.move.sqrMagnitude > 0.1f;
 
