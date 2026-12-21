@@ -5,7 +5,7 @@ AssetOrigin:
   productId: 269480
   packageName: 4K Tiled Ground Textures (part 1)
   packageVersion: 1.1
-  assetPath: Assets/4K Tiled Ground Textures p1/Textures/rocks/rocks_gray_2.png
+  assetPath: Assets/Materials/rocks/rocks_gray_2.png
   uploadId: 660586
 TextureImporter:
   internalIDToNameTable:

@@ -9,6 +9,9 @@ TagManager:
   - PlacedBlock
   - Pet
   - PetActivator
+  - endBigPenguin
+  - Act1JimmyFire
+  - KrillDialogueAct1
   layers:
   - Default
   - TransparentFX

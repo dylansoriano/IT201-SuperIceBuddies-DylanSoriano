@@ -18,8 +18,10 @@ public class Instantiator : MonoBehaviour
             Vector3 screenPoint = Input.mousePosition;
             screenPoint.z = distance;
             Vector3 spawnPos = cam.ScreenToWorldPoint(screenPoint);
+            Vector3 directionToCam = cam.transform.position - spawnPos;
 
-            Instantiate(prefab, spawnPos, Quaternion.identity);
+            Quaternion rotation = Quaternion.LookRotation(directionToCam);
+            Instantiate(prefab, spawnPos, rotation);
         }
         
     }

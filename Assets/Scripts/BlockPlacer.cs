@@ -15,10 +15,14 @@ public class BlockPlacer : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Q)){
 
-            Vector3 screenPoint = new Vector3(Screen.width / 2f, Screen.height / 2f, distance);
+            Vector3 screenPoint = Input.mousePosition;
+            screenPoint.z = distance;
             Vector3 spawnPos = cam.ScreenToWorldPoint(screenPoint);
-            Instantiate(prefab, spawnPos, Quaternion.Euler(45f, 45f, 45f));
+            Quaternion blockface = Quaternion.LookRotation(cam.transform.position - spawnPos);
+            Quaternion offset = Quaternion.Euler(35f, 55f, 35f);
+            Instantiate(prefab, spawnPos, blockface * offset);
         }
+
         
     }
 }

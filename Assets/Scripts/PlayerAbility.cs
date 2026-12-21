@@ -1,7 +1,10 @@
+
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
 using StarterAssets;
+
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerAbility : MonoBehaviour
@@ -10,8 +13,9 @@ public class PlayerAbility : MonoBehaviour
     public float DashDrag = 6f;
     public float DashCooldown = 0.25f;
     public float BrakeDeceleration = 40f;
-    public int sonBond = 0; //bond with your son 
+    public int sonBond = 0; //bond with your son
                             // increases if you're a good father
+
 
     private CharacterController controller;
     private StarterAssetsInputs input;
@@ -21,6 +25,7 @@ public class PlayerAbility : MonoBehaviour
     private Animator animator;
     [SerializeField] TextMeshProUGUI sonBondText; // UI text to display the bond with your son
 
+
     //change height in dash mode
     public float DashJumpHeight = 2.5f;
     private ThirdPersonController thirdPerson;
@@ -29,15 +34,19 @@ public class PlayerAbility : MonoBehaviour
     public float DashGravity = -8f;
     private float normalGravity;
 
+
     // half gravity after touching the block trigger, until dashing stops
     //when the player triggers the triggerblock block, gravity is halved
     public float BlockGravityMultiplier = 0.5f;
     private bool blockGravityActive;
 
 
+
+
     //for debugging
     private bool wasDashing;
     private bool wasBraking;
+
 
     private void Awake()
     {
@@ -49,22 +58,28 @@ public class PlayerAbility : MonoBehaviour
         normalGravity = thirdPerson.Gravity;
     }
 
+
     private void OnDash(InputValue value)
     {
         if (!value.isPressed) return;                
-        if (Time.time < nextToggleTime) return;       
+        if (Time.time < nextToggleTime) return;      
 
-        dashing = !dashing;                           
+
+        dashing = !dashing;                          
         nextToggleTime = Time.time + DashCooldown;
     }
+
 
     private void Update()
     {
 
-        sonBondText.text = "SonBond: " + sonBond; //increase son bonding 
+
+        sonBondText.text = "SonBond: " + sonBond; //increase son bonding
+
 
         bool braking = Keyboard.current != null && Keyboard.current.leftCtrlKey.isPressed;
         bool hasInput = input.move.sqrMagnitude > 0.1f;
+
 
         // braking or letting go of the movement keys ends dash mode
         if (braking || !hasInput) dashing = false;
@@ -76,10 +91,11 @@ public class PlayerAbility : MonoBehaviour
         // effect only lasts while dashing
         if (!dashing) blockGravityActive = false;
         if (dashing != wasDashing)
-            {//track if dash or brake or  not 
+            {//track if dash or brake or  not
                 Debug.Log(dashing ? "DASH MODE  STARTED" : "Dash ENDED");
                 wasDashing = dashing;
             }
+
 
             if (braking != wasBraking)
             {
@@ -95,19 +111,20 @@ public class PlayerAbility : MonoBehaviour
             }
         if (braking)
         {
-            // stop quickly
+            //stop quickly
             dashVelocity = Vector3.MoveTowards(dashVelocity, Vector3.zero, BrakeDeceleration * Time.deltaTime);
         }
         else if (dashing)
         {
-            // push in the direction being held
+            //push in the direction being held
             dashVelocity = GetInputDirection() * DashSpeed;
         }
         else
         {
-            // after dashing ends, glide to a stop
+            //after dashing ends, glide to a stop
             dashVelocity = Vector3.MoveTowards(dashVelocity, Vector3.zero, DashDrag * Time.deltaTime);
         }
+
 
         if (dashVelocity.sqrMagnitude < 0.001f)
         {
@@ -115,8 +132,10 @@ public class PlayerAbility : MonoBehaviour
             return;
         }
 
+
         controller.Move(dashVelocity * Time.deltaTime);
     }
+
 
     // movement input, rotated to match the camera
     private Vector3 GetInputDirection()
@@ -126,9 +145,11 @@ public class PlayerAbility : MonoBehaviour
         return Quaternion.Euler(0f, cameraYaw, 0f) * direction.normalized;
     }
 
+
     private void OnTriggerEnter(Collider other)
 {
     if (other.CompareTag("PlacedBlock"))
         blockGravityActive = true;
 }
 }
+
