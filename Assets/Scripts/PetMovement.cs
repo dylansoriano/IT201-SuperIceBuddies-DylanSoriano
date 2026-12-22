@@ -9,8 +9,11 @@ public class PetMovement : MonoBehaviour
     private Animator animator;
     private NavMeshAgent navMeshAgent;
 
+    public Camera cam; 
+
     void Start()
     {
+        cam = Camera.main;
         navMeshAgent = GetComponent<NavMeshAgent>();
         animator = GetComponent<Animator>();
         navMeshAgent.speed = 0f;
@@ -19,6 +22,16 @@ public class PetMovement : MonoBehaviour
     void Update()
     {
         if (player == null) return;
+
+         if (Input.GetKey(KeyCode.F))
+        {
+            navMeshAgent.ResetPath(); 
+
+            // only use the camera's left/right turn (Y), so the pet stays level
+            Quaternion lookRotation = Quaternion.Euler(0f, cam.transform.eulerAngles.y, 0f);
+            transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, 10f * Time.deltaTime);
+            return;   // skip the following code while aiming
+        }
 
         float distance = Vector3.Distance(transform.position, player.position);
 

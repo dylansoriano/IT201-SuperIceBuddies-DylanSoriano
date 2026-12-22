@@ -6,16 +6,13 @@ public class PetActivationZone : MonoBehaviour
 {
     [SerializeField] PetMovement pet;   //take pet reference from pet scirpt 
     [SerializeField] public string message = "Little Jimmy: Hi dad lets go on a walk pls\n Dad: ok";
-    public TextMeshProUGUI messageText;
+    public TextMeshProUGUI dialogueText;
+    
+    public GameObject dialogueBox;
 
     [SerializeField] GameObject PetActivator;
-    [SerializeField] PlayerAbility playerAbility;
+   // [SerializeField] PlayerAbility playerAbility;
 
-
-    void Start()
-    {
-        messageText.gameObject.SetActive(false);
-    }
 
     void OnTriggerEnter(Collider other)
     {
@@ -23,9 +20,10 @@ public class PetActivationZone : MonoBehaviour
 
 
             pet.Activate();
-            messageText.text = message;
-            messageText.gameObject.SetActive(true);
-            playerAbility.sonBond += 1; // you've bonded with your son
+            dialogueText.text = message;
+            dialogueBox.SetActive(true);
+            dialogueText.gameObject.SetActive(true);
+            PlayerAbility.sonBond += 1; // you've bonded with your son
             
         }
         
@@ -35,7 +33,8 @@ public class PetActivationZone : MonoBehaviour
     {
         if (other.CompareTag("Player")){
 
-            messageText.gameObject.SetActive(false);
+            dialogueBox.SetActive(false);
+            dialogueText.gameObject.SetActive(false);
 
             PetActivator.SetActive(false);
         }

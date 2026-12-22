@@ -67,6 +67,17 @@ public class ArrayDialogue : MonoBehaviour
                 Hide();                             //no more lines
             }   
         }
+        if (Input.GetKeyDown(KeyCode.Alpha2))
+        {
+            index++;
+            PlayerAbility.sonBond += 1;
+
+            if (index < lines.Length)
+                dialogueText.text = lines[index];   //next line
+            else{
+                Hide();                             //no more lines
+            }   
+        }
     }
 
  

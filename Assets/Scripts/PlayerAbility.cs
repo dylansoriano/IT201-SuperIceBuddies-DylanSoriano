@@ -13,9 +13,9 @@ public class PlayerAbility : MonoBehaviour
     public float DashDrag = 6f;
     public float DashCooldown = 0.25f;
     public float BrakeDeceleration = 40f;
-    public int sonBond = 0; //bond with your son
+    public static int sonBond = 0; //bond with your son
                             // increases if you're a good father
-
+        //set to static???
 
     private CharacterController controller;
     private StarterAssetsInputs input;
@@ -56,6 +56,7 @@ public class PlayerAbility : MonoBehaviour
         thirdPerson = GetComponent<ThirdPersonController>();
         normalJumpHeight = thirdPerson.JumpHeight;
         normalGravity = thirdPerson.Gravity;
+        sonBond = 0;
     }
 
 

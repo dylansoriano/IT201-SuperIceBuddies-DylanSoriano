@@ -9,10 +9,12 @@ public class SimpleDialogue : MonoBehaviour
     public string message = "Text";
     public GameObject dialogueBox;
     public ThirdPersonController player;   
+
     public bool actionable = false;        
     public bool playOnce = false;          
-    public bool stopPlayer = false;       
+    public bool stopPlayer = false; 
 
+    
     bool showing;
 
     void Start()
@@ -46,9 +48,9 @@ public class SimpleDialogue : MonoBehaviour
 
     void OnTriggerExit(Collider other)
     {
-
+        if (!other.CompareTag("Player")) return;
         HideDialogue();
-        if (playOnce) Destroy(gameObject);   
+        if (playOnce) Destroy(gameObject); 
     }
 
     void Update()
