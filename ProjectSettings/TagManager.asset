@@ -12,6 +12,7 @@ TagManager:
   - endBigPenguin
   - Act1JimmyFire
   - KrillDialogueAct1
+  - Enemy
   layers:
   - Default
   - TransparentFX
@@ -21,7 +22,7 @@ TagManager:
   - UI
   - Player
   - Pet
-  - 
+  - Enemy
   - 
   - 
   - 
