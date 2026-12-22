@@ -15,6 +15,7 @@ public class Act1End : MonoBehaviour
     public Transform player;  
     public GameObject pet;
     public PetRay petRay;
+    public GameObject Act3;
     public EnemyMovement[] enemies;
     //public float maxDistance = 10f;
     public EnemyMovement chillEnemy;
@@ -101,6 +102,9 @@ public class Act1End : MonoBehaviour
              chillEnemySpawned = true;
              chillEnemy.gameObject.SetActive(true);
              WhosThat.SetActive(true);
+             
+                Act3.SetActive(true);
+
 
 
             }
