@@ -16,6 +16,7 @@ public class PlayerAbility : MonoBehaviour
     public static int sonBond = 0; //bond with your son
                             // increases if you're a good father
         //set to static???
+    public static int lives = 3;
 
     private CharacterController controller;
     private StarterAssetsInputs input;
@@ -57,6 +58,7 @@ public class PlayerAbility : MonoBehaviour
         normalJumpHeight = thirdPerson.JumpHeight;
         normalGravity = thirdPerson.Gravity;
         sonBond = 0;
+        lives = 3;
     }
 
 

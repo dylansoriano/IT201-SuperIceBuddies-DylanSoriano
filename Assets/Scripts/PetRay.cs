@@ -1,8 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Put this on the pet.
-// Click the left mouse button and the pet shoots a ray at whatever the camera is pointing at.
 public class PetRay : MonoBehaviour
 {
     public float range = 100f;
