@@ -50,8 +50,10 @@ public class Act3Script : MonoBehaviour
 
         endingShown = true;
 
-        if (goodEnding)
+        if (goodEnding){
             ending1.SetActive(true);
+            tower.SetActive(false);
+        }
         else
             ending2.SetActive(true);
     }

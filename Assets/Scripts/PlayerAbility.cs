@@ -25,6 +25,10 @@ public class PlayerAbility : MonoBehaviour
     private bool dashing;
     private Animator animator;
     [SerializeField] TextMeshProUGUI sonBondText; // UI text to display the bond with your son
+    
+    public GameObject box;
+    [SerializeField] TextMeshProUGUI deathText; // UI text to display the bond with your son
+    
 
 
     //change height in dash mode
@@ -59,6 +63,7 @@ public class PlayerAbility : MonoBehaviour
         normalGravity = thirdPerson.Gravity;
         sonBond = 0;
         lives = 3;
+        Time.timeScale = 1f;
     }
 
 
@@ -75,9 +80,16 @@ public class PlayerAbility : MonoBehaviour
 
     private void Update()
     {
+        if (lives <= 0)
+        {
+            Time.timeScale = 0f;   // freezes the game: movement, animations, enemies
+            box.SetActive(true);
+            deathText.gameObject.SetActive(true);
 
+            return;                // skip the rest of Update
+        }
 
-        sonBondText.text = "SonBond: " + sonBond; //increase son bonding
+        sonBondText.text = "Lives: " + lives; 
 
 
         bool braking = Keyboard.current != null && Keyboard.current.leftCtrlKey.isPressed;
